@@ -1,0 +1,35 @@
+.page {
+  min-height: 100vh;
+  background-color: #fff;
+}
+
+.container {
+  padding: 0 20px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.featuredSection {
+  width: 100%;
+}
+
+.classesSection {
+  h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .slider {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 10px;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}

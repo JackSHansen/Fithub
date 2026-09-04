@@ -1,0 +1,66 @@
+.cardSmall {
+  flex: 0 0 140px;
+  scroll-snap-align: start;
+  text-decoration: none;
+  color: #000;
+  display: flex;
+  flex-direction: column;
+
+  .imageContainer {
+    width: 140px;
+    height: 140px;
+    border-radius: 16px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .info {
+    margin-top: 8px;
+
+    h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #333;
+    }
+  }
+}
+
+.cardLarge {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  border-radius: 20px;
+  overflow: hidden;
+  display: block;
+  text-decoration: none;
+
+  .imageContainer {
+    width: 100%;
+    height: 100%;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .info {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+
+    h4 {
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+  }
+}

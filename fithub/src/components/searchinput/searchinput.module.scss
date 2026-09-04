@@ -1,0 +1,42 @@
+.wrapper {
+  margin-bottom: 25px;
+
+  label {
+    display: block;
+    font-size: 0.8rem;
+    color: #333;
+    margin-bottom: 8px;
+  }
+}
+
+.inputContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  .icon {
+    position: absolute;
+    left: 14px;
+    width: 16px;
+    height: 16px;
+    color: #888;
+  }
+
+  .searchInput {
+    width: 100%;
+    padding: 12px 16px 12px 40px;
+    border-radius: 10px;
+    border: none;
+    background-color: #ededed;
+    font-size: 0.9rem;
+    color: #333;
+
+    &::placeholder {
+      color: #aaa;
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+}

@@ -1,0 +1,45 @@
+import { authenticateUser, verifyRefreshToken, getUserIdFromToken, } from "../services/authServices.js";
+export const Authenticate = async (req, res) => {
+    const { username, password } = req.body;
+    if (!username || !password) {
+        res.status(400).json({ message: "Missing credentials" });
+    }
+    try {
+        const result = await authenticateUser(username, password);
+        if (!result)
+            res.sendStatus(401);
+        res.json(result);
+    }
+    catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};
+export const refreshAccessToken = async (req, res) => {
+    const { refresh_token } = req.body;
+    if (!refresh_token) {
+        res.status(400).json({ message: "Refresh token required" });
+        return;
+    }
+    try {
+        const access_token = await verifyRefreshToken(refresh_token);
+        if (!access_token)
+            res.status(400).json({ message: "Invalid refresh token" });
+        res.json({ access_token });
+    }
+    catch {
+        res.status(403).json({ message: "Invalid or expired refresh token" });
+    }
+};
+export const getUserFromToken = (req, res) => {
+    const bearerHeader = req.headers["authorization"];
+    if (!bearerHeader?.startsWith("Bearer ")) {
+        res.sendStatus(401);
+        return;
+    }
+    ;
+    const token = bearerHeader.split(" ")[1];
+    const userId = getUserIdFromToken(token);
+    if (!userId)
+        res.status(401).json({ message: "Invalid token" });
+    res.json({ userId });
+};
